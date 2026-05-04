@@ -1,0 +1,8 @@
+{
+  "name": "distributed-inventory-dashboard-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "powershell -ExecutionPolicy Bypass -File scripts/start-cloudflare-link.ps1"
+  }
+}

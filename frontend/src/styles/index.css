@@ -1,0 +1,591 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #07080d;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
+  option {
+    background: #10131c;
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .bg-dashboard {
+    background:
+      linear-gradient(135deg, rgba(7, 8, 13, 1) 0%, rgba(17, 24, 39, 1) 34%, rgba(21, 12, 18, 1) 66%, rgba(7, 22, 19, 1) 100%),
+      #07080d;
+  }
+
+  .glass-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.074), rgba(255, 255, 255, 0.035));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(22px);
+  }
+
+  .premium-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.95), rgba(99, 102, 241, 0.88));
+    padding: 0.72rem 1rem;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 650;
+    box-shadow: 0 14px 34px rgba(45, 212, 191, 0.16);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .premium-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 44px rgba(45, 212, 191, 0.24);
+  }
+
+  .premium-button.secondary {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.062);
+    color: rgba(255, 255, 255, 0.82);
+    box-shadow: none;
+  }
+
+  .premium-button.secondary:hover:not(:disabled) {
+    border-color: rgba(45, 212, 191, 0.35);
+    background: rgba(45, 212, 191, 0.1);
+  }
+
+  .icon-button {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .icon-button:hover {
+    transform: translateY(-1px);
+  }
+
+  .field-input {
+    min-height: 2.75rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.058);
+    padding: 0.7rem 0.85rem;
+    color: white;
+    outline: none;
+    transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  }
+
+  .field-input::placeholder {
+    color: rgba(255, 255, 255, 0.36);
+  }
+
+  .field-input:focus {
+    border-color: rgba(45, 212, 191, 0.55);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.1);
+  }
+
+  .form-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .loader-ring {
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 999px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #2dd4bf;
+    animation: spin 0.85s linear infinite;
+  }
+
+  .cinematic-backdrop {
+    background:
+      radial-gradient(circle at 55% 42%, rgba(45, 212, 191, 0.2), transparent 34%),
+      linear-gradient(180deg, #020403 0%, #07080d 52%, #000 100%);
+  }
+
+  .cinematic-viewport {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .cinematic-grid {
+    background-image:
+      linear-gradient(rgba(45, 212, 191, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 212, 191, 0.09) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: linear-gradient(180deg, transparent 0%, black 14%, black 78%, transparent 100%);
+  }
+
+  .cinematic-scanline {
+    background: linear-gradient(180deg, transparent, rgba(45, 212, 191, 0.22), transparent);
+    animation: cinematic-scanline 2.7s linear infinite;
+  }
+
+  .cinematic-title {
+    text-shadow: 0 0 28px rgba(45, 212, 191, 0.28), 0 0 54px rgba(16, 185, 129, 0.18);
+  }
+
+  .cinematic-radar::before {
+    animation: cinematic-radar 4s linear infinite;
+    background: conic-gradient(from 0deg, rgba(45, 212, 191, 0.32), transparent 22%, transparent);
+    border-radius: inherit;
+    content: "";
+    inset: -1px;
+    mask: radial-gradient(circle, transparent 58%, black 59%);
+    position: absolute;
+  }
+
+  .cinematic-core {
+    animation: cinematic-core-pulse 1.9s ease-in-out infinite;
+  }
+
+  .cinematic-beam {
+    animation: cinematic-beam 1.7s ease-in-out infinite;
+  }
+
+  .cinematic-start-button {
+    animation: cinematic-start-pulse 1.8s ease-in-out infinite;
+  }
+
+  .topology-panel {
+    background:
+      radial-gradient(circle at 53% 48%, rgba(45, 212, 191, 0.18), transparent 42%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018)),
+      rgba(0, 0, 0, 0.42);
+  }
+
+  .topology-panel::before {
+    background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.22), transparent);
+    content: "";
+    height: 1px;
+    left: 1rem;
+    position: absolute;
+    right: 1rem;
+    top: 4.25rem;
+  }
+
+  .topology-panel::after {
+    background: radial-gradient(circle, rgba(110, 231, 183, 0.18), transparent 62%);
+    bottom: -7rem;
+    content: "";
+    height: 16rem;
+    position: absolute;
+    right: -5rem;
+    width: 16rem;
+  }
+
+  .topology-line {
+    animation: topology-flow 1.8s linear infinite;
+    stroke-dasharray: 14 16;
+  }
+
+  .topology-orbit {
+    animation: topology-orbit 11s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .topology-orbit-slow {
+    animation-duration: 18s;
+    animation-direction: reverse;
+  }
+
+  .topology-core {
+    animation: topology-core-pulse 2.2s ease-in-out infinite;
+  }
+
+  .topology-node {
+    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.35));
+  }
+
+  .topology-line-vertical {
+    filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.42));
+  }
+
+  .topology-data-pulse {
+    animation: topology-data-pulse 1.35s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(110, 231, 183, 0.9));
+  }
+
+  @media (max-width: 640px) {
+    .replication-map {
+      display: grid;
+      gap: 0.75rem;
+      height: auto;
+      max-width: none;
+    }
+
+    .replication-map svg {
+      display: none;
+    }
+
+    .replication-map .replica-map-node {
+      bottom: auto;
+      left: auto;
+      position: relative;
+      right: auto;
+      top: auto;
+      transform: none;
+      width: 100%;
+    }
+  }
+
+  @media (max-height: 820px) {
+    .cinematic-backdrop .cinematic-shell {
+      gap: 1rem;
+      padding-bottom: 2.65rem;
+      padding-top: 3.35rem;
+    }
+
+    .cinematic-backdrop .cinematic-eyebrow {
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.48rem;
+      padding-top: 0.48rem;
+    }
+
+    .cinematic-backdrop .cinematic-title {
+      font-size: 3rem;
+      line-height: 1.02;
+    }
+
+    .cinematic-backdrop .cinematic-subtitle {
+      line-height: 1.45;
+      margin-top: 0.75rem;
+    }
+
+    .cinematic-backdrop .cinematic-supervisor,
+    .cinematic-backdrop .cinematic-primary-action,
+    .cinematic-backdrop .cinematic-status-grid {
+      margin-top: 1rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-card {
+      padding: 0.72rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-icon {
+      height: 2rem;
+      margin-bottom: 0.55rem;
+      width: 2rem;
+    }
+
+    .cinematic-backdrop .cinematic-stage {
+      height: 340px;
+      max-width: 500px;
+    }
+  }
+
+  @media (max-height: 720px) and (min-width: 1024px) {
+    .cinematic-backdrop .cinematic-title {
+      font-size: 2.65rem;
+    }
+
+    .cinematic-backdrop .cinematic-stage {
+      height: 300px;
+      max-width: 455px;
+    }
+
+    .cinematic-backdrop .cinematic-node-card {
+      padding: 0.65rem;
+      width: 7.5rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-value {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .cinematic-backdrop .cinematic-shell {
+      align-content: center;
+      display: grid;
+      padding-bottom: 2.4rem;
+      padding-top: 3.8rem;
+    }
+
+    .cinematic-backdrop .cinematic-copy {
+      max-width: 42rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .cinematic-backdrop .cinematic-stage {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cinematic-backdrop .cinematic-shell {
+      padding: 2.8rem 1.15rem 2.2rem;
+      place-items: center;
+    }
+
+    .cinematic-backdrop .cinematic-copy {
+      max-width: 22rem;
+      width: 100%;
+    }
+
+    .cinematic-backdrop .cinematic-title {
+      font-size: clamp(1.85rem, 8.2vw, 2.55rem);
+      line-height: 1.05;
+      max-width: 22rem;
+    }
+
+    .cinematic-backdrop .cinematic-subtitle {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      max-width: 20rem;
+    }
+
+    .cinematic-backdrop .cinematic-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.7rem;
+      padding: 0.5rem 0.65rem;
+    }
+
+    .cinematic-backdrop .cinematic-supervisor {
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      padding: 0.62rem 0.75rem;
+    }
+
+    .cinematic-backdrop .cinematic-supervisor p:last-child {
+      font-size: 0.95rem;
+    }
+
+    .cinematic-backdrop .cinematic-primary-action {
+      margin-top: 0.9rem;
+    }
+
+    .cinematic-backdrop .cinematic-start-button {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      min-height: 2.7rem;
+      padding-left: 0.95rem;
+      padding-right: 0.95rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-grid {
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+      max-width: 22rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-card {
+      padding: 0.55rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-icon {
+      display: none;
+    }
+
+    .cinematic-backdrop .cinematic-status-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cinematic-backdrop .cinematic-status-value {
+      font-size: 0.9rem;
+    }
+
+    .cinematic-backdrop .cinematic-stage {
+      display: none;
+    }
+  }
+
+  @media (max-height: 680px) and (max-width: 640px) {
+    .cinematic-backdrop .cinematic-shell {
+      padding-bottom: 1.65rem;
+      padding-top: 2.75rem;
+    }
+
+    .cinematic-backdrop .cinematic-title {
+      font-size: 1.55rem;
+      max-width: 19rem;
+    }
+
+    .cinematic-backdrop .cinematic-subtitle {
+      font-size: 0.78rem;
+      margin-top: 0.55rem;
+      max-width: 18rem;
+    }
+
+    .cinematic-backdrop .cinematic-supervisor,
+    .cinematic-backdrop .cinematic-primary-action,
+    .cinematic-backdrop .cinematic-status-grid {
+      margin-top: 0.7rem;
+    }
+
+    .cinematic-backdrop .cinematic-status-card {
+      padding: 0.45rem;
+    }
+
+    .cinematic-backdrop .cinematic-stage {
+      display: none;
+    }
+  }
+
+  @media (max-height: 590px) and (max-width: 640px) {
+    .cinematic-backdrop .cinematic-subtitle {
+      display: none;
+    }
+
+    .cinematic-backdrop .cinematic-status-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cinematic-backdrop .cinematic-status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cinematic-scanline {
+  from {
+    transform: translateY(-140px);
+  }
+
+  to {
+    transform: translateY(calc(100vh + 140px));
+  }
+}
+
+@keyframes cinematic-radar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cinematic-core-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 42px rgba(45, 212, 191, 0.36);
+  }
+
+  50% {
+    box-shadow: 0 0 68px rgba(45, 212, 191, 0.56), 0 0 110px rgba(16, 185, 129, 0.18);
+  }
+}
+
+@keyframes cinematic-beam {
+  0%,
+  100% {
+    opacity: 0.36;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cinematic-start-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes topology-flow {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes topology-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes topology-core-pulse {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes topology-data-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.72);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.38);
+}
