@@ -7,6 +7,7 @@ runtime/
 .env.*
 backend/.mongo-uri
 *.pptx
+!reports/*.pptx
 reports/screenshots/
 reports/presentation-assets/
 reports/presentation-assets-clean/
